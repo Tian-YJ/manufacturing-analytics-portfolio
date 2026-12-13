@@ -1,6 +1,6 @@
-# Python chart cases
+# Manufacturing Analytics Portfolio
 
-Four independent examples of reading CSV data, managing types, transforming and analyzing data, and visualizing the results.
+Four reproducible Python case studies in production yield, thermal performance, and NVLink bit error rates. Each includes its source CSV, analysis code, and a visualization generated from the data.
 
 | Case | Python | CSV input |
 | --- | --- | --- |
