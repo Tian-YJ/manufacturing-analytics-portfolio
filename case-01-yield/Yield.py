@@ -6,6 +6,17 @@ import pandas as pd
 
 CSV_PATH = Path(__file__).with_suffix(".csv")
 YIELD_COLORS = {"FPY": "#D6A01D", "APY": "#1A7BC8", "LPY": "#55B54C"}
+# Distinct label colors so each station's input count stays readable on the green bars.
+INPUT_LABEL_COLORS = (
+    "#9A3412",
+    "#1D4ED8",
+    "#7C3AED",
+    "#BE185D",
+    "#0F766E",
+    "#B45309",
+    "#4338CA",
+    "#B91C1C",
+)
 
 
 def readYield(csvPath=CSV_PATH):
@@ -32,8 +43,21 @@ def plotYieldDashboard(yieldData, target=95):
 
     # Put counts and percentages on separate axes with a shared station order.
     bars = inputsAxis.bar(positions, data["Inputs"], width=0.35, color="#2E5C41", label="Inputs")
-    inputsAxis.set_ylim(0, max(4200, data["Inputs"].max() * 1.15))
+    inputsAxis.set_ylim(0, max(4200, data["Inputs"].max() * 1.22))
     inputsAxis.set_ylabel("Inputs", loc="top", rotation=0)
+    # Label each green bar with its input count, using a different color per station.
+    for bar, value, color in zip(bars, data["Inputs"], INPUT_LABEL_COLORS, strict=True):
+        inputsAxis.text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + 40,
+            f"{int(value):,}",
+            ha="center",
+            va="bottom",
+            color=color,
+            fontsize=9,
+            fontweight="bold",
+            clip_on=False,
+        )
     inputsAxis.yaxis.set_major_formatter(ticker.StrMethodFormatter("{x:,.0f}"))
     inputsAxis.tick_params(axis="y", right=False)  # Tick marks can look like minus signs.
 

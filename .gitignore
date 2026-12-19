@@ -2,3 +2,10 @@
 __pycache__/
 *.png
 *.html
+!index.html
+!reports/*.html
+!case-01-yield/Yield.png
+!case-02-two-week-temperature/TwoWeekComparison.png
+!case-03-nvlink-ber/Case3_NVLinkBER.png
+!case-04-thermal/Case4_Thermal.png
+!case-04-thermal/Case4_Thermal.html

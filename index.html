@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manufacturing Analytics Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <p class="kicker">Report gallery</p>
+      <h1>Manufacturing Analytics Portfolio</h1>
+      <p class="lede">
+        Four case studies, each shown as the final report image generated from its source CSV.
+        Open a case to view that report on its own page.
+      </p>
+      <ul class="case-nav">
+        <li><a href="reports/case-01-yield.html">Case 1 · Yield</a></li>
+        <li><a href="reports/case-02-temperature.html">Case 2 · Temperature</a></li>
+        <li><a href="reports/case-03-nvlink-ber.html">Case 3 · NVLink BER</a></li>
+        <li><a href="reports/case-04-thermal.html">Case 4 · Thermal</a></li>
+      </ul>
+    </header>
+
+    <main class="wrap">
+      <article class="report" id="case-01">
+        <div class="report-head">
+          <div>
+            <p class="kicker">Case 1</p>
+            <h2>Factory yield and inputs</h2>
+            <p>First-pass, after-process, and last-pass yield against station input counts.</p>
+          </div>
+          <p class="finding">FCT has the lowest FPY (69.47%). 3 of 8 stations are below 95%.</p>
+        </div>
+        <a href="reports/case-01-yield.html">
+          <img src="case-01-yield/Yield.png" alt="Case 1 report: factory yield and inputs by station">
+        </a>
+        <p class="report-actions">
+          <a href="reports/case-01-yield.html">Open report page</a>
+          <a href="case-01-yield/Yield.py">Yield.py</a>
+          <a href="case-01-yield/Yield.csv">Yield.csv</a>
+        </p>
+      </article>
+
+      <article class="report" id="case-02">
+        <div class="report-head">
+          <div>
+            <p class="kicker">Case 2</p>
+            <h2>Two-week temperature comparison</h2>
+            <p>Facility temperature box plots for weeks 48 and 49.</p>
+          </div>
+          <p class="finding">Largest median shift: FXSJ, −4.97 °C (w49 minus w48).</p>
+        </div>
+        <a href="reports/case-02-temperature.html">
+          <img src="case-02-two-week-temperature/TwoWeekComparison.png" alt="Case 2 report: two-week facility temperature comparison">
+        </a>
+        <p class="report-actions">
+          <a href="reports/case-02-temperature.html">Open report page</a>
+          <a href="case-02-two-week-temperature/TwoWeekComparison.py">TwoWeekComparison.py</a>
+          <a href="case-02-two-week-temperature/TwoWeekComparison.csv">TwoWeekComparison.csv</a>
+        </p>
+      </article>
+
+      <article class="report" id="case-03">
+        <div class="report-head">
+          <div>
+            <p class="kicker">Case 3</p>
+            <h2>Four-week NVLink BER comparison</h2>
+            <p>Lane bit-error-rate summaries by facility for weeks 46 through 49.</p>
+          </div>
+          <p class="finding">1 of 10 facility-week maxima exceed 5e-07. Highest: FXHC w49 (1e-06).</p>
+        </div>
+        <a href="reports/case-03-nvlink-ber.html">
+          <img src="case-03-nvlink-ber/Case3_NVLinkBER.png" alt="Case 3 report: NVLink lane BER by facility">
+        </a>
+        <p class="report-actions">
+          <a href="reports/case-03-nvlink-ber.html">Open report page</a>
+          <a href="case-03-nvlink-ber/Case3_NVLinkBER.py">Case3_NVLinkBER.py</a>
+          <a href="case-03-nvlink-ber/Case3_NVLinkBER.csv">Case3_NVLinkBER.csv</a>
+        </p>
+      </article>
+
+      <article class="report" id="case-04">
+        <div class="report-head">
+          <div>
+            <p class="kicker">Case 4</p>
+            <h2>Four-week thermal comparison</h2>
+            <p>GPU and memory temperature box plots, with a selected box detail panel.</p>
+          </div>
+          <p class="finding">Largest median change, w46 to w49: FXG / GPU Avg Max +5.15 °C.</p>
+        </div>
+        <a href="reports/case-04-thermal.html">
+          <img src="case-04-thermal/Case4_Thermal.png" alt="Case 4 report: four-week thermal box plots">
+        </a>
+        <p class="report-actions">
+          <a href="reports/case-04-thermal.html">Open report page</a>
+          <a href="case-04-thermal/Case4_Thermal.html">Interactive report</a>
+          <a href="case-04-thermal/Case4_Thermal.py">Case4_Thermal.py</a>
+          <a href="case-04-thermal/Case4_Thermal.csv">Case4_Thermal.csv</a>
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer wrap">
+      Each image is the PNG written by the matching case script. Box-plot whiskers show the reported minimum and maximum.
+    </footer>
+  </body>
+</html>
