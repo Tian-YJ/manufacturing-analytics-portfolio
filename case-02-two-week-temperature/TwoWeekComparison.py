@@ -13,25 +13,25 @@ WEEK_STYLE = {
 }
 
 
-# Write functions
+# Write your own function
 def readTemperatureSummary(csvPath=CSV_PATH):
-    # Ingest CSV data
-    # Manage data types
+    # Manage different data types
     types = {"Week": "string", "Facility": "string", "Samples": "int64"}
+    # Ingest data from csv
     return pd.read_csv(csvPath, dtype={**types, **dict.fromkeys(BOX_FIELDS, "float64")})
 
 
 def summarizeMedianShift(summary):
-    # Wrangle median values
+    # Wrangle data
     medians = summary.pivot(index="Facility", columns="Week", values="Median")
     shift = medians["w49"] - medians["w48"]
-    # Analyze median shift
+    # Use function for data analysis
     facility = shift.abs().idxmax()
     return f"Largest median shift: {facility}, {shift.loc[facility]:+.2f} °C (w49 minus w48)."
 
 
 def plotTwoWeekComparison(summary=None) -> Figure:
-    # Visualize temperature data
+    # Visualize data
     if summary is None:
         summary = readTemperatureSummary()
     facilities = summary["Facility"].drop_duplicates().tolist()
@@ -44,7 +44,7 @@ def plotTwoWeekComparison(summary=None) -> Figure:
     legend = []
     for i, (week, (offset, color, fill)) in enumerate(WEEK_STYLE.items()):
         rows = summary.loc[summary["Week"].eq(week)]
-        # Wrangle box fields
+        # Wrangle data
         stats = rows[list(BOX_FIELDS)].rename(columns=BOX_FIELDS).to_dict("records")
         line = {"color": color, "linewidth": 1.2}
         ax.bxp(

@@ -9,19 +9,19 @@ CSV_PATH = Path(__file__).with_suffix(".csv")
 YIELD_COLORS = {"FPY": "#D6A01D", "APY": "#1A7BC8", "LPY": "#55B54C"}
 
 
-# Write functions
+# Write your own function
 def readYield(csvPath=CSV_PATH):
-    # Ingest CSV data
-    # Manage data types
+    # Manage different data types
     types = {"Station": "string", "Inputs": "int64", **dict.fromkeys(YIELD_COLORS, "float64")}
+    # Ingest data from csv
     return pd.read_csv(csvPath, dtype=types)
 
 
 def summarizeYield(data, target=95):
-    # Analyze yield data
+    # Use function for data analysis
     belowTarget = data["FPY"] < target
     lowest = data.loc[data["FPY"].idxmin()]
-    # Wrangle summary text
+    # Wrangle data
     return (
         f"{lowest['Station']} has the lowest FPY ({lowest['FPY']:.2f}%). "
         f"{belowTarget.sum()} of {len(data)} stations are below {target:g}%."
@@ -29,7 +29,7 @@ def summarizeYield(data, target=95):
 
 
 def plotYieldDashboard(yieldData, target=95):
-    # Visualize yield data
+    # Visualize data
     data = pd.DataFrame(yieldData)
     positions = range(len(data))
     fig, yieldAxis = plt.subplots(figsize=(14, 6))
