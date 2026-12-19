@@ -1,3 +1,4 @@
+# Import libraries
 from pathlib import Path
 
 import pandas as pd
@@ -12,22 +13,27 @@ WEEK_STYLE = {
 }
 
 
-def read_temperature_summary(csv_path=CSV_PATH):
+# Write functions
+def readTemperatureSummary(csvPath=CSV_PATH):
+    # Ingest CSV data
+    # Manage data types
     types = {"Week": "string", "Facility": "string", "Samples": "int64"}
-    return pd.read_csv(csv_path, dtype={**types, **dict.fromkeys(BOX_FIELDS, "float64")})
+    return pd.read_csv(csvPath, dtype={**types, **dict.fromkeys(BOX_FIELDS, "float64")})
 
 
-def summarize_median_shift(summary):
-    # Pivot so each facility's two medians can be compared on the same row.
+def summarizeMedianShift(summary):
+    # Wrangle median values
     medians = summary.pivot(index="Facility", columns="Week", values="Median")
     shift = medians["w49"] - medians["w48"]
+    # Analyze median shift
     facility = shift.abs().idxmax()
     return f"Largest median shift: {facility}, {shift.loc[facility]:+.2f} °C (w49 minus w48)."
 
 
-def plot_two_week_comparison(summary=None) -> Figure:
+def plotTwoWeekComparison(summary=None) -> Figure:
+    # Visualize temperature data
     if summary is None:
-        summary = read_temperature_summary()
+        summary = readTemperatureSummary()
     facilities = summary["Facility"].drop_duplicates().tolist()
     centers = {facility: i for i, facility in enumerate(facilities)}
     fig = Figure(figsize=(14, 3.8), facecolor="white")
@@ -38,7 +44,7 @@ def plot_two_week_comparison(summary=None) -> Figure:
     legend = []
     for i, (week, (offset, color, fill)) in enumerate(WEEK_STYLE.items()):
         rows = summary.loc[summary["Week"].eq(week)]
-        # Draw the reported five-number summaries; whiskers show the full range.
+        # Wrangle box fields
         stats = rows[list(BOX_FIELDS)].rename(columns=BOX_FIELDS).to_dict("records")
         line = {"color": color, "linewidth": 1.2}
         ax.bxp(
@@ -71,6 +77,6 @@ def plot_two_week_comparison(summary=None) -> Figure:
 
 
 if __name__ == "__main__":
-    summary = read_temperature_summary()
-    print(summarize_median_shift(summary))
-    plot_two_week_comparison(summary).savefig(CSV_PATH.with_suffix(".png"), dpi=160)
+    summary = readTemperatureSummary()
+    print(summarizeMedianShift(summary))
+    plotTwoWeekComparison(summary).savefig(CSV_PATH.with_suffix(".png"), dpi=160)

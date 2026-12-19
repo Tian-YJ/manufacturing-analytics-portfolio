@@ -1,3 +1,4 @@
+# Import libraries
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -8,16 +9,19 @@ CSV_PATH = Path(__file__).with_suffix(".csv")
 YIELD_COLORS = {"FPY": "#D6A01D", "APY": "#1A7BC8", "LPY": "#55B54C"}
 
 
+# Write functions
 def readYield(csvPath=CSV_PATH):
-    # Keep station IDs as text, counts as integers, and yields as percentages.
+    # Ingest CSV data
+    # Manage data types
     types = {"Station": "string", "Inputs": "int64", **dict.fromkeys(YIELD_COLORS, "float64")}
     return pd.read_csv(csvPath, dtype=types)
 
 
 def summarizeYield(data, target=95):
-    # Count stations below target and identify the lowest first-pass yield.
+    # Analyze yield data
     belowTarget = data["FPY"] < target
     lowest = data.loc[data["FPY"].idxmin()]
+    # Wrangle summary text
     return (
         f"{lowest['Station']} has the lowest FPY ({lowest['FPY']:.2f}%). "
         f"{belowTarget.sum()} of {len(data)} stations are below {target:g}%."
@@ -25,16 +29,16 @@ def summarizeYield(data, target=95):
 
 
 def plotYieldDashboard(yieldData, target=95):
+    # Visualize yield data
     data = pd.DataFrame(yieldData)
     positions = range(len(data))
     fig, yieldAxis = plt.subplots(figsize=(14, 6))
     inputsAxis = yieldAxis.twinx()
 
-    # Put counts and percentages on separate axes with a shared station order.
     bars = inputsAxis.bar(positions, data["Inputs"], width=0.35, color="#2E5C41", label="Inputs")
     inputsAxis.set_ylim(0, max(4200, data["Inputs"].max() * 1.15))
     inputsAxis.set_ylabel("Inputs", loc="top", rotation=0)
-    # Place each input count in white at the center of its green bar.
+    # Label bar counts
     for bar, value in zip(bars, data["Inputs"], strict=True):
         inputsAxis.text(
             bar.get_x() + bar.get_width() / 2,
@@ -48,7 +52,7 @@ def plotYieldDashboard(yieldData, target=95):
             zorder=3,
         )
     inputsAxis.yaxis.set_major_formatter(ticker.StrMethodFormatter("{x:,.0f}"))
-    inputsAxis.tick_params(axis="y", right=False)  # Tick marks can look like minus signs.
+    inputsAxis.tick_params(axis="y", right=False)
 
     for metric, color in YIELD_COLORS.items():
         yieldAxis.plot(positions, data[metric], "D-", color=color, lw=1.5, ms=6, label=metric)
