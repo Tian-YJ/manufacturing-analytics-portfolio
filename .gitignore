@@ -9,3 +9,9 @@ __pycache__/
 !case-03-nvlink-ber/Case3_NVLinkBER.png
 !case-04-thermal/Case4_Thermal.png
 !case-04-thermal/Case4_Thermal.html
+!case-05-g548-w51/Case5_G548W51.png
+!case-05-g548-w51/Case5_G548W51.html
+!case-05-g548-w51/Case5_G548W51_report.html
+!case-05-g548-w51/G548_Thermal_2026-W51_violin_box.png
+!case-05-g548-w51/G548_NVLink_2026-W51_cross_site.png
+!case-05-g548-w51/G548_NVLink_2026-W51_four_week_vendor.png

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Case 5 · G548 W51 static report</title>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+      .report img { margin: 0.8rem 0 1.4rem; }
+      .rules, .counts { font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: 0.92rem; }
+    </style>
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <p class="kicker">Case 5 static report</p>
+      <h1>G548 W51 thermal and NVLink BER</h1>
+      <p class="lede">This page is written by <code>Case5_G548W51.py</code>. Charts are PNG images generated in Python. The interactive dashboard is a separate file.</p>
+    </header>
+    <main class="wrap">
+      <article class="report">
+        <div class="report-head">
+          <div>
+            <h2>Findings</h2>
+            <p>Largest median change, w48 to w51: WIDT / GPU Offset Max -2.62 °C.</p>
+            <p>W51 cross-site: 0 of 216 FEC maxima exceed 5e-07; 0 of 108 Total BER maxima exceed 5e-06. Highest: FXG GPU 1 link 0 FEC Lane 0 BER (4e-07).</p>
+          </div>
+          <p class="finding">Four-week vendor: 3 of 576 FEC maxima exceed 5e-07. Highest: 2026-W49 VGT GPU 1 link 0 FEC Lane 0 BER (4e-06).</p>
+        </div>
+        <h2>Cleaning rules</h2>
+        <ol class="rules">
+<li>R1 Strip leading and trailing spaces from every text field.</li>
+<li>R2 Drop fully empty rows. Reject any remaining empty cell.</li>
+<li>R3 Convert sample counts, links, limits, and five-number summaries to numbers.</li>
+<li>R4 Keep Samples &gt; 0. Keep Minimum &lt;= Q1 &lt;= Median &lt;= Q3 &lt;= Maximum.</li>
+<li>R5 Drop exact duplicate rows. Reject duplicate business keys.</li>
+<li>R6 Thermal: keep w48-w51, known sites, three sensors, and 0-150 C.</li>
+<li>R7 Cross-site: keep 2026-W51 PASS, GPU 0/1, link 0-17, BER in (0, 1].</li>
+<li>R8 Vendor: keep PASS, PN 900-2G548-0081-000, UMT/VGT, W48-W51, link 0-17.</li>
+<li>R9 PASS rows must have Samples above recorded limit == 0.</li>
+        </ol>
+        <h2>Cleaning row counts</h2>
+        <ul class="counts">
+<li>G548_Thermal_2026-W51_four_weeks.csv: raw 60 → clean 60</li>
+<li>G548_NVLink_2026-W51_pass_by_link.csv: raw 324 → clean 324</li>
+<li>G548_NVLink_2026-W51_vendor_pass_4weeks.csv: raw 864 → clean 864</li>
+        </ul>
+<h2>Thermal violin and box plots</h2>
+<p>Largest median change, w48 to w51: WIDT / GPU Offset Max -2.62 °C.</p>
+<img src="G548_Thermal_2026-W51_violin_box.png" alt="G548 thermal violin and box plots">
+<h2>W51 cross-site NVLink BER</h2>
+<p>W51 cross-site: 0 of 216 FEC maxima exceed 5e-07; 0 of 108 Total BER maxima exceed 5e-06. Highest: FXG GPU 1 link 0 FEC Lane 0 BER (4e-07).</p>
+<img src="G548_NVLink_2026-W51_cross_site.png" alt="W51 cross-site NVLink BER">
+<h2>Four-week vendor NVLink BER</h2>
+<p>Four-week vendor: 3 of 576 FEC maxima exceed 5e-07. Highest: 2026-W49 VGT GPU 1 link 0 FEC Lane 0 BER (4e-06).</p>
+<img src="G548_NVLink_2026-W51_four_week_vendor.png" alt="Four-week vendor NVLink BER">
+        <p class="report-actions">
+          <a href="Case5_G548W51.png">Open report image</a>
+          <a href="Case5_G548W51.html">Open interactive dashboard</a>
+          <a href="Case5_G548W51.py">Case5_G548W51.py</a>
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

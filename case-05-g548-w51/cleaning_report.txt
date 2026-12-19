@@ -1,0 +1,22 @@
+G548 W51 cleaning report
+
+Cleaning rules:
+R1 Strip leading and trailing spaces from every text field.
+R2 Drop fully empty rows. Reject any remaining empty cell.
+R3 Convert sample counts, links, limits, and five-number summaries to numbers.
+R4 Keep Samples > 0. Keep Minimum <= Q1 <= Median <= Q3 <= Maximum.
+R5 Drop exact duplicate rows. Reject duplicate business keys.
+R6 Thermal: keep w48-w51, known sites, three sensors, and 0-150 C.
+R7 Cross-site: keep 2026-W51 PASS, GPU 0/1, link 0-17, BER in (0, 1].
+R8 Vendor: keep PASS, PN 900-2G548-0081-000, UMT/VGT, W48-W51, link 0-17.
+R9 PASS rows must have Samples above recorded limit == 0.
+
+Row counts:
+G548_Thermal_2026-W51_four_weeks.csv: raw 60 -> clean 60
+G548_NVLink_2026-W51_pass_by_link.csv: raw 324 -> clean 324
+G548_NVLink_2026-W51_vendor_pass_4weeks.csv: raw 864 -> clean 864
+
+Cleaned files:
+thermal_four_weeks_clean.csv
+nvlink_cross_site_w51_clean.csv
+nvlink_vendor_four_weeks_clean.csv
