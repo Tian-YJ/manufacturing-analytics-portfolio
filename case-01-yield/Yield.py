@@ -1,4 +1,3 @@
-# Import libraries
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -9,19 +8,18 @@ CSV_PATH = Path(__file__).with_suffix(".csv")
 YIELD_COLORS = {"FPY": "#D6A01D", "APY": "#1A7BC8", "LPY": "#55B54C"}
 
 
-# Write your own function
 def readYield(csvPath=CSV_PATH):
-    # Manage different data types
+    # Keep station IDs as text, inputs as integers, and yields as floats.
     types = {"Station": "string", "Inputs": "int64", **dict.fromkeys(YIELD_COLORS, "float64")}
-    # Ingest data from csv
+    # Read the station yield rows from the CSV beside this script.
     return pd.read_csv(csvPath, dtype=types)
 
 
 def summarizeYield(data, target=95):
-    # Use function for data analysis
+    # Mark stations below the FPY target and find the lowest first-pass yield.
     belowTarget = data["FPY"] < target
     lowest = data.loc[data["FPY"].idxmin()]
-    # Wrangle data
+    # Build one sentence from the lowest station and the below-target count.
     return (
         f"{lowest['Station']} has the lowest FPY ({lowest['FPY']:.2f}%). "
         f"{belowTarget.sum()} of {len(data)} stations are below {target:g}%."
@@ -29,7 +27,7 @@ def summarizeYield(data, target=95):
 
 
 def plotYieldDashboard(yieldData, target=95):
-    # Visualize data
+    # Plot FPY, APY, and LPY lines over the station input bars.
     data = pd.DataFrame(yieldData)
     positions = range(len(data))
     fig, yieldAxis = plt.subplots(figsize=(14, 6))
@@ -38,7 +36,7 @@ def plotYieldDashboard(yieldData, target=95):
     bars = inputsAxis.bar(positions, data["Inputs"], width=0.35, color="#2E5C41", label="Inputs")
     inputsAxis.set_ylim(0, max(4200, data["Inputs"].max() * 1.15))
     inputsAxis.set_ylabel("Inputs", loc="top", rotation=0)
-    # Label bar counts
+    # Write each input count in white at the center of its bar.
     for bar, value in zip(bars, data["Inputs"], strict=True):
         inputsAxis.text(
             bar.get_x() + bar.get_width() / 2,

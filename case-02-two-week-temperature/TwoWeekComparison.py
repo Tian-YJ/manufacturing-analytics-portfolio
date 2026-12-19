@@ -1,4 +1,3 @@
-# Import libraries
 from pathlib import Path
 
 import pandas as pd
@@ -13,25 +12,24 @@ WEEK_STYLE = {
 }
 
 
-# Write your own function
 def readTemperatureSummary(csvPath=CSV_PATH):
-    # Manage different data types
+    # Keep week and facility as text, samples as integers, and box values as floats.
     types = {"Week": "string", "Facility": "string", "Samples": "int64"}
-    # Ingest data from csv
+    # Read the two-week facility temperature summaries from the CSV.
     return pd.read_csv(csvPath, dtype={**types, **dict.fromkeys(BOX_FIELDS, "float64")})
 
 
 def summarizeMedianShift(summary):
-    # Wrangle data
+    # Put each facility's w48 and w49 medians on the same row.
     medians = summary.pivot(index="Facility", columns="Week", values="Median")
     shift = medians["w49"] - medians["w48"]
-    # Use function for data analysis
+    # Pick the facility whose median changed the most between the two weeks.
     facility = shift.abs().idxmax()
     return f"Largest median shift: {facility}, {shift.loc[facility]:+.2f} °C (w49 minus w48)."
 
 
 def plotTwoWeekComparison(summary=None) -> Figure:
-    # Visualize data
+    # Draw paired w48 and w49 box plots for each facility.
     if summary is None:
         summary = readTemperatureSummary()
     facilities = summary["Facility"].drop_duplicates().tolist()
@@ -44,7 +42,7 @@ def plotTwoWeekComparison(summary=None) -> Figure:
     legend = []
     for i, (week, (offset, color, fill)) in enumerate(WEEK_STYLE.items()):
         rows = summary.loc[summary["Week"].eq(week)]
-        # Wrangle data
+        # Rename the five summary columns to the box-plot field names.
         stats = rows[list(BOX_FIELDS)].rename(columns=BOX_FIELDS).to_dict("records")
         line = {"color": color, "linewidth": 1.2}
         ax.bxp(
